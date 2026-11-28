@@ -53,6 +53,11 @@
     filen-cli # Filen cloud: `filen` (login, files); sync service in ./filen.nix
     newsflash # RSS reader (local feeds, OPML import from Feeder on the phone)
     proton-authenticator # TOTP 2FA codes (Proton account sync optional)
+    # Messengers (both cached). Signal ships its own Electron (~410 MiB).
+    # WhatsApp: karere (GTK4 + WebKitGTK, which the GNOME calendar stack already
+    # brings: ~10 MiB) instead of zapzap (Qt6 WebEngine, ~545 MiB).
+    signal-desktop
+    karere
     # Calendar, tasks and mail on Evolution Data Server (common/calendar.nix):
     # accounts in gnome-online-accounts-gtk, appointments in GNOME Calendar,
     # tasks in Endeavour, mail in hylki (pkgs/hylki, from the nixbox-m cache).
