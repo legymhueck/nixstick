@@ -142,6 +142,12 @@
             deadnix --fail --exclude "**/hardware-configuration.nix" .
             shellcheck install.sh scripts/*.sh docs/tips/*.sh
             shfmt -d -i 2 -ci install.sh scripts/*.sh docs/tips/*.sh
+            # Every wallpaper is a WebP named wall-NN.webp (same set as the main repo).
+            bad=$(ls -A wallpapers | grep -Ev '^wall-[0-9]{2,}\.webp$' || true)
+            if [ -n "$bad" ]; then
+              echo "wallpapers/ must hold only wall-NN.webp files:" $bad >&2
+              exit 1
+            fi
             touch $out
           '';
     };

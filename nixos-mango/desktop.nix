@@ -12,6 +12,9 @@ let
   # Defined once in configuration.nix (nixbox.cursor)
   cursorTheme = osConfig.nixbox.cursor.theme;
   cursorSize = osConfig.nixbox.cursor.size;
+
+  # Noctalia's wallpapers (and avatar) live in the repo checkout.
+  wallpaperDir = "${config.home.homeDirectory}/nixos/wallpapers";
 in
 
 # Mango (compositor) + Noctalia (shell) + theming. Home Manager module.
@@ -113,8 +116,13 @@ in
         source = "wallpaper";
       };
 
+      # Wallpapers always come from the repo: the dark/light folders and
+      # per-monitor folders would override `directory`, so pin them too.
       wallpaper = {
-        directory = "${config.home.homeDirectory}/nixos/wallpapers";
+        directory = wallpaperDir;
+        directory_dark = wallpaperDir;
+        directory_light = wallpaperDir;
+        per_monitor_directories = false;
         automation = {
           enabled = true;
           interval_seconds = 1800;
@@ -123,6 +131,7 @@ in
       };
 
       shell.animation.enabled = false;
+      shell.avatar_path = "${wallpaperDir}/wall-01.webp";
       lockscreen.transition = [ ];
       lockscreen.fingerprint = true;
       # Enter with an empty field starts PAM, which then waits for a touch of
