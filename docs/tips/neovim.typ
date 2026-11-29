@@ -28,7 +28,7 @@
 = Neovim keymaps
 
 `␣` = leader = Space; local leader is `,`. Press `␣` and wait: which-key shows the groups. `␣sk` searches every
-keymap inside Neovim.
+keymap inside Neovim. Caps Lock is `Esc` (Shift+Caps Lock toggles caps; Mango, `nixos-mango/desktop.nix`).
 
 == Basics
 

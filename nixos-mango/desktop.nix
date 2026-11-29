@@ -318,6 +318,8 @@ in
     settings = {
       exec_once = "noctalia";
       xkb_rules_layout = "de";
+      # Caps Lock is Escape (for Neovim); Shift+Caps Lock still toggles caps
+      xkb_rules_options = "caps:escape_shifted_capslock";
       mouse_accel_profile = 1;
       mouse_accel_speed = 0.1;
 
