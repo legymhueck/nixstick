@@ -62,7 +62,7 @@ Flakes only see git-tracked files: `git add` new files before evaluating. Users 
 - New script: `scripts/<name>.sh` plus a `mkScript` line with its runtime dependencies in `common/scripts.nix`.
 - New user-facing command, alias or script: add it to `docs/tips/commands.md` and `scripts/README.md`.
 - Anything that writes to hardware (firmware, EC, TPM, RTC, fingerprint reader, internal disks) needs a check against `common/traceless.nix` first.
-- Wallpapers: same set as `wallpapers/` in the main repo and `legymhueck/mango`; WebP only, named `wall-NN.webp` with the next free number (`magick <file> -quality 90 wall-NN.webp`); add new ones to all three repos. The flake check `lint` enforces the names.
+- Wallpapers: same set as `wallpapers/` in the main repo; WebP only, named `wall-NN.webp` with the next free number (`magick <file> -quality 90 wall-NN.webp`); add new ones to both repos (`legymhueck/mango` is no longer maintained since 2026-11-29). The flake check `lint` enforces the names.
 - Firefox: `profiles.default.settings` plus `policies` in `common/firefox.nix`.
 
 ## Relation to the main repo
