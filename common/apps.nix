@@ -217,6 +217,16 @@
   # PDF viewer: zathura with the MuPDF backend (nixpkgs default; also EPUB,
   # DjVu, PostScript, comics). Fast and light on RAM; Vim keys. The default
   # for PDFs in nixos-mango/home.nix; Firefox stays for filling in forms.
+  # Terminal file manager with image previews (Sixel in foot); nixpkgs' yazi
+  # already wraps its preview helpers (ffmpeg, imagemagick, poppler, ...).
+  # `y` (shell wrapper) changes the shell to the folder yazi was left in.
+  # Getting started (German, one page): docs/tips/yazi.typ in the main repo.
+  programs.yazi = {
+    enable = true;
+    enableBashIntegration = true;
+    shellWrapperName = "y";
+  };
+
   programs.zathura = {
     enable = true;
     options = {

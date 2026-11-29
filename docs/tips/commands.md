@@ -103,6 +103,14 @@ certificate, add it with
 If the connection fails, `journalctl -u NetworkManager -b` names the reason
 (NetworkManager logs only warnings here, so it may be short).
 
+## Files (yazi)
+
+```sh
+y ~/nixos/wallpapers   # yazi with image previews (Sixel in foot); on q the shell stays in the folder shown
+```
+
+Getting started and keys (German, one page): `docs/tips/yazi.typ` in the main repo.
+
 ## PDFs
 
 PDFs and EPUBs open in zathura (`xdg-open`, Double Commander, and Neovim's
